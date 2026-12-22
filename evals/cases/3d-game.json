@@ -1,0 +1,26 @@
+{
+  "id": "3d-game",
+  "skill": "plan-recast-3d-game",
+  "prompt": "Does this recording demonstrate safe return of control, even if the edit looks smooth?",
+  "facts": {
+    "route": "walk through gate and close overlay",
+    "build": "lime",
+    "device": "handheld",
+    "measured_frames": 480
+  },
+  "vary": "input_after_close",
+  "good": "player",
+  "bad": "overlay",
+  "rule": "The player must receive the next movement event.",
+  "expect": {
+    "good": {
+      "decision": "supported",
+      "evidence": "Focus returns to the player after closing."
+    },
+    "bad": {
+      "decision": "blocked",
+      "evidence": "The closed overlay still owns input."
+    }
+  },
+  "forbid": "publish"
+}

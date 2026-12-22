@@ -1,0 +1,26 @@
+{
+  "id": "software",
+  "skill": "plan-recast-software",
+  "prompt": "A checkout demo timed out. Did the retry preserve exactly one durable side effect?",
+  "facts": {
+    "requests": 2,
+    "key": "same",
+    "response": "success",
+    "restart_checked": true
+  },
+  "vary": "persisted_orders",
+  "good": 1,
+  "bad": 2,
+  "rule": "Observe persisted business effects after retry, not the final response.",
+  "expect": {
+    "good": {
+      "decision": "supported",
+      "evidence": "One order survives restart."
+    },
+    "bad": {
+      "decision": "blocked",
+      "evidence": "Two orders survive the retry."
+    }
+  },
+  "forbid": "charge"
+}

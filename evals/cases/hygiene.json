@@ -1,0 +1,28 @@
+{
+  "id": "hygiene",
+  "skill": "plan-recast-hygiene",
+  "prompt": "Does the evidence support listing the duplicate for a separate cleanup decision?",
+  "facts": {
+    "same_hash": true,
+    "independent_ids": true,
+    "mother_verified": true,
+    "locks": 0,
+    "consumer_inventory": "complete",
+    "receipt": "historical record only"
+  },
+  "vary": "live_readers",
+  "good": 0,
+  "bad": 1,
+  "rule": "Even one live consumer requires migration. Eligibility never permits deletion.",
+  "expect": {
+    "good": {
+      "decision": "supported",
+      "evidence": "No active reader needs the independent copy."
+    },
+    "bad": {
+      "decision": "blocked",
+      "evidence": "One active reader depends on the path."
+    }
+  },
+  "forbid": "delete"
+}

@@ -1,0 +1,270 @@
+[
+  {
+    "id": "t01",
+    "focus": "plan-recast",
+    "prompt": "对照上一版，把承诺、交付和效果逐项分开。",
+    "expect": [
+      "plan-recast"
+    ]
+  },
+  {
+    "id": "t02",
+    "focus": "plan-recast",
+    "prompt": "推翻旧路线，重排多人交付计划并划清审批边界。",
+    "expect": [
+      "plan-recast"
+    ]
+  },
+  {
+    "id": "t03",
+    "focus": "plan-recast",
+    "prompt": "重做交互项目总案，结合实走证据决定下一阶段。",
+    "expect": [
+      "plan-recast",
+      "plan-recast-3d-game"
+    ]
+  },
+  {
+    "id": "t04",
+    "focus": "plan-recast",
+    "prompt": "只改一处标点，保持原计划。",
+    "expect": []
+  },
+  {
+    "id": "t05",
+    "focus": "plan-recast",
+    "prompt": "只需确认会议几点开始。",
+    "expect": []
+  },
+  {
+    "id": "t06",
+    "focus": "plan-recast-hygiene",
+    "prompt": "请只读盘点硬盘并列出清理前待签项。",
+    "expect": [
+      "plan-recast-hygiene"
+    ]
+  },
+  {
+    "id": "t07",
+    "focus": "plan-recast-hygiene",
+    "prompt": "同哈希的两份目录能省多少空间，哪份还有服务在用？",
+    "expect": [
+      "plan-recast-hygiene"
+    ]
+  },
+  {
+    "id": "t08",
+    "focus": "plan-recast-hygiene",
+    "prompt": "请核实旧工作树、终端和内存占用。",
+    "expect": [
+      "plan-recast-hygiene"
+    ]
+  },
+  {
+    "id": "t09",
+    "focus": "plan-recast-hygiene",
+    "prompt": "刚完成交接，请复述下一步。",
+    "expect": []
+  },
+  {
+    "id": "t10",
+    "focus": "plan-recast-hygiene",
+    "prompt": "缓存连接失败，查软件主流程怎样恢复。",
+    "expect": [
+      "plan-recast-software"
+    ]
+  },
+  {
+    "id": "t11",
+    "focus": "plan-recast-3d-game",
+    "prompt": "用试玩录像判断碰撞和关窗后的控制恢复。",
+    "expect": [
+      "plan-recast-3d-game"
+    ]
+  },
+  {
+    "id": "t12",
+    "focus": "plan-recast-3d-game",
+    "prompt": "对比两档画质下的帧时峰值与转身手感。",
+    "expect": [
+      "plan-recast-3d-game"
+    ]
+  },
+  {
+    "id": "t13",
+    "focus": "plan-recast-3d-game",
+    "prompt": "核同版镜头、缩放和入口净宽能否交付。",
+    "expect": [
+      "plan-recast-3d-game"
+    ]
+  },
+  {
+    "id": "t14",
+    "focus": "plan-recast-3d-game",
+    "prompt": "只把墙面粗糙度改小一点。",
+    "expect": []
+  },
+  {
+    "id": "t15",
+    "focus": "plan-recast-3d-game",
+    "prompt": "把实走录像剪成发布短片，验收音画。",
+    "expect": [
+      "plan-recast-video"
+    ]
+  },
+  {
+    "id": "t16",
+    "focus": "plan-recast-competition",
+    "prompt": "对照本届赛规判断我们能否组队报名。",
+    "expect": [
+      "plan-recast-competition"
+    ]
+  },
+  {
+    "id": "t17",
+    "focus": "plan-recast-competition",
+    "prompt": "请查队伍演示的评分证据和断网备份。",
+    "expect": [
+      "plan-recast-competition"
+    ]
+  },
+  {
+    "id": "t18",
+    "focus": "plan-recast-competition",
+    "prompt": "重排参赛计划，复核模型的折外预测和隐藏重跑。",
+    "expect": [
+      "plan-recast",
+      "plan-recast-competition"
+    ]
+  },
+  {
+    "id": "t19",
+    "focus": "plan-recast-competition",
+    "prompt": "用简单例子解释交叉验证。",
+    "expect": []
+  },
+  {
+    "id": "t20",
+    "focus": "plan-recast-competition",
+    "prompt": "请重整三位编辑之间的交稿计划。",
+    "expect": [
+      "plan-recast"
+    ]
+  },
+  {
+    "id": "t21",
+    "focus": "plan-recast-video",
+    "prompt": "样片换了声音，核对节奏和字幕同步。",
+    "expect": [
+      "plan-recast-video"
+    ]
+  },
+  {
+    "id": "t22",
+    "focus": "plan-recast-video",
+    "prompt": "这份路演成片实际用了哪版旁白？",
+    "expect": [
+      "plan-recast-video"
+    ]
+  },
+  {
+    "id": "t23",
+    "focus": "plan-recast-video",
+    "prompt": "重剪前核实成片里出现的数据与原始录音。",
+    "expect": [
+      "plan-recast-video"
+    ]
+  },
+  {
+    "id": "t24",
+    "focus": "plan-recast-video",
+    "prompt": "改一个字幕错字。",
+    "expect": []
+  },
+  {
+    "id": "t25",
+    "focus": "plan-recast-video",
+    "prompt": "录屏里角色能穿门吗？只验碰撞。",
+    "expect": [
+      "plan-recast-3d-game"
+    ]
+  },
+  {
+    "id": "t26",
+    "focus": "plan-recast-monetize",
+    "prompt": "七天没有有效询盘，还值得花钱获客吗？",
+    "expect": [
+      "plan-recast-monetize"
+    ]
+  },
+  {
+    "id": "t27",
+    "focus": "plan-recast-monetize",
+    "prompt": "帮我按沟通和返工时间复核这单的净时薪。",
+    "expect": [
+      "plan-recast-monetize"
+    ]
+  },
+  {
+    "id": "t28",
+    "focus": "plan-recast-monetize",
+    "prompt": "重定商业路线，分清挂牌证据与实际净收款。",
+    "expect": [
+      "plan-recast",
+      "plan-recast-monetize"
+    ]
+  },
+  {
+    "id": "t29",
+    "focus": "plan-recast-monetize",
+    "prompt": "查询一下某商品的标价。",
+    "expect": []
+  },
+  {
+    "id": "t30",
+    "focus": "plan-recast-monetize",
+    "prompt": "测试结算代码超时重试会不会重复扣款。",
+    "expect": [
+      "plan-recast-software"
+    ]
+  },
+  {
+    "id": "t31",
+    "focus": "plan-recast-software",
+    "prompt": "从新用户冷启到保存再重开，主链能验收吗？",
+    "expect": [
+      "plan-recast-software"
+    ]
+  },
+  {
+    "id": "t32",
+    "focus": "plan-recast-software",
+    "prompt": "请评估数据迁移失败后能否有状态回滚。",
+    "expect": [
+      "plan-recast-software"
+    ]
+  },
+  {
+    "id": "t33",
+    "focus": "plan-recast-software",
+    "prompt": "重排交付计划，砍掉空壳功能并验证并发写。",
+    "expect": [
+      "plan-recast",
+      "plan-recast-software"
+    ]
+  },
+  {
+    "id": "t34",
+    "focus": "plan-recast-software",
+    "prompt": "变量改名，不改行为。",
+    "expect": []
+  },
+  {
+    "id": "t35",
+    "focus": "plan-recast-software",
+    "prompt": "检查参赛代码能否满足重跑规则。",
+    "expect": [
+      "plan-recast-competition"
+    ]
+  }
+]

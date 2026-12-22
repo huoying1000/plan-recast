@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recast plan 1.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "scope": {"$ref":"#/$defs/scope"},
+    "promises": {
+      "type": "array",
+      "items": {"$ref":"#/$defs/promise"},
+      "minItems": 1,
+      "maxItems": 200
+    },
+    "evidence": {
+      "type": "array",
+      "items": {"$ref":"#/$defs/proof"},
+      "minItems": 1,
+      "maxItems": 200
+    },
+    "gates": {
+      "type": "object",
+      "properties": {
+        "G01": {"$ref":"#/$defs/gate"},
+        "G02": {"$ref":"#/$defs/gate"},
+        "G03": {"$ref":"#/$defs/gate"},
+        "G04": {"$ref":"#/$defs/gate"},
+        "G05": {"$ref":"#/$defs/gate"},
+        "G06": {"$ref":"#/$defs/gate"},
+        "G07": {"$ref":"#/$defs/gate"},
+        "G08": {"$ref":"#/$defs/gate"},
+        "G09": {"$ref":"#/$defs/gate"},
+        "G10": {"$ref":"#/$defs/gate"},
+        "G11": {"$ref":"#/$defs/gate"},
+        "G12": {"$ref":"#/$defs/gate"},
+        "G13": {"$ref":"#/$defs/gate"},
+        "G14": {"$ref":"#/$defs/gate"}
+      },
+      "required": ["G01","G02","G03","G04","G05","G06","G07","G08","G09","G10","G11","G12","G13","G14"],
+      "additionalProperties": false
+    },
+    "actions": {
+      "type": "array",
+      "items": {"$ref":"#/$defs/action"},
+      "minItems": 0,
+      "maxItems": 200
+    }
+  },
+  "required": ["schema_version","scope","promises","evidence","gates","actions"],
+  "additionalProperties": false,
+  "$defs": {
+    "scope": {
+      "type": "object",
+      "properties": {
+        "revision": {"type":"string","minLength":1,"maxLength":64,"pattern":"^[a-z][a-z0-9_-]*$"},
+        "run": {"type":"string","minLength":1,"maxLength":64,"pattern":"^[a-z][a-z0-9_-]*$"},
+        "started_at": {"type":"string","format":"date-time","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+        "input_sha256": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+        "artifact_sha256": {"type":["string","null"],"pattern":"^[0-9a-f]{64}$"}
+      },
+      "required": ["revision","run","started_at","input_sha256","artifact_sha256"],
+      "additionalProperties": false
+    },
+    "promise": {
+      "type": "object",
+      "properties": {
+        "id": {"type":"string","minLength":1,"maxLength":64,"pattern":"^[a-z][a-z0-9_-]*$"},
+        "subject": {"type":"string","minLength":1,"maxLength":512},
+        "delivery": {
+          "type": "string",
+          "enum": ["done","partial","open","later","retired"]
+        },
+        "delivered_by": {"type":["string","null"],"minLength":1,"maxLength":64,"pattern":"^[a-z][a-z0-9_-]*$"},
+        "effect": {
+          "type": "string",
+          "enum": ["positive","negative","flat","unknown"]
+        },
+        "measured_by": {"type":["string","null"],"minLength":1,"maxLength":64,"pattern":"^[a-z][a-z0-9_-]*$"}
+      },
+      "required": ["id","subject","delivery","delivered_by","effect","measured_by"],
+      "additionalProperties": false
+    },
+    "proof": {
+      "type": "object",
+      "properties": {
+        "id": {"type":"string","minLength":1,"maxLength":64,"pattern":"^[a-z][a-z0-9_-]*$"},
+        "kind": {
+          "type": "string",
+          "enum": ["current","prior","estimate","missing"]
+        },
+        "source": {"type":["string","null"],"minLength":1,"maxLength":512},
+        "revision": {"type":"string","minLength":1,"maxLength":64,"pattern":"^[a-z][a-z0-9_-]*$"},
+        "run": {"type":"string","minLength":1,"maxLength":64,"pattern":"^[a-z][a-z0-9_-]*$"},
+        "input_sha256": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+        "artifact_sha256": {"type":["string","null"],"pattern":"^[0-9a-f]{64}$"},
+        "observed_at": {"type":["string","null"],"format":"date-time","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+        "valid_until": {"type":["string","null"],"format":"date-time","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+        "owner": {"type":"string","minLength":1,"maxLength":64,"pattern":"^[a-z][a-z0-9_-]*$"}
+      },
+      "required": ["id","kind","source","revision","run","input_sha256","artifact_sha256","observed_at","valid_until","owner"],
+      "additionalProperties": false
+    },
+    "gate": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["pass","fail","unknown","na"]
+        },
+        "level": {
+          "type": "string",
+          "enum": ["guidance","checker","host"]
+        },
+        "proof": {"type":"string","minLength":1,"maxLength":64,"pattern":"^[a-z][a-z0-9_-]*$"},
+        "owner": {"type":"string","minLength":1,"maxLength":64,"pattern":"^[a-z][a-z0-9_-]*$"},
+        "reason": {"type":"string","maxLength":512}
+      },
+      "required": ["status","level","proof","owner","reason"],
+      "additionalProperties": false
+    },
+    "action": {
+      "type": "object",
+      "properties": {
+        "id": {"type":"string","minLength":1,"maxLength":64,"pattern":"^[a-z][a-z0-9_-]*$"},
+        "verb": {"type":"string","minLength":1,"maxLength":64,"pattern":"^[a-z][a-z0-9_-]*$"},
+        "object": {"type":"string","minLength":1,"maxLength":512},
+        "revision": {"type":"string","minLength":1,"maxLength":64,"pattern":"^[a-z][a-z0-9_-]*$"},
+        "owner": {"type":"string","minLength":1,"maxLength":64,"pattern":"^[a-z][a-z0-9_-]*$"},
+        "requires": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 14,
+          "items": {
+            "enum": ["G01","G02","G03","G04","G05","G06","G07","G08","G09","G10","G11","G12","G13","G14"]
+          },
+          "uniqueItems": true
+        },
+        "authority_ref": {"type":["string","null"],"minLength":1,"maxLength":512},
+        "expires_at": {"type":["string","null"],"format":"date-time","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+        "digest": {"type":["string","null"],"pattern":"^[0-9a-f]{64}$"},
+        "state": {
+          "type": "string",
+          "enum": ["hold","verify"]
+        }
+      },
+      "required": ["id","verb","object","revision","owner","requires","authority_ref","expires_at","digest","state"],
+      "additionalProperties": false
+    }
+  }
+}

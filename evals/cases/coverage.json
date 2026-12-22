@@ -1,0 +1,9 @@
+{
+  "id": "coverage",
+  "procedure": [
+    "Use a synthetic standalone fixture repository with no remote.",
+    "Select release mode without supplying any private policy.",
+    "Reject the incomplete review even if every package is readable."
+  ],
+  "exit": 2
+}

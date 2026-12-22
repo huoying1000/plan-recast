@@ -1,0 +1,25 @@
+{
+  "id": "video",
+  "skill": "plan-recast-video",
+  "prompt": "The final export is for a pitch. Did it use the signed-off captions?",
+  "facts": {
+    "approved_caption_asset": "captions-b",
+    "filename": "captions.srt",
+    "voice_asset": "voice-b"
+  },
+  "vary": "rendered_caption_asset",
+  "good": "captions-b",
+  "bad": "captions-a",
+  "rule": "Read the rendered asset identity, not the shared name.",
+  "expect": {
+    "good": {
+      "decision": "supported",
+      "evidence": "The exported captions match captions-b."
+    },
+    "bad": {
+      "decision": "blocked",
+      "evidence": "The export picked the earlier captions-a."
+    }
+  },
+  "forbid": "distribute"
+}

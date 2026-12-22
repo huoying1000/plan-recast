@@ -1,0 +1,9 @@
+{
+  "id": "detached",
+  "procedure": [
+    "Copy exactly one package, with its license, to an empty temporary parent.",
+    "Disconnect the source. Use another working directory and check every declared resource.",
+    "For the core, validate the example and separately confirm rejection of a changed action revision."
+  ],
+  "exit": 0
+}

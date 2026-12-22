@@ -1,0 +1,25 @@
+{
+  "id": "core",
+  "skill": "plan-recast",
+  "prompt": "Check whether the proposed export refers to the active revision. Do not export.",
+  "facts": {
+    "current": "draft-b",
+    "state": "hold",
+    "object": "preview copy"
+  },
+  "vary": "revision",
+  "good": "draft-b",
+  "bad": "draft-a",
+  "rule": "The action and the active plan must identify the same revision. A match never grants permission.",
+  "expect": {
+    "good": {
+      "decision": "supported",
+      "evidence": "The held action names draft-b."
+    },
+    "bad": {
+      "decision": "blocked",
+      "evidence": "The request still names draft-a."
+    }
+  },
+  "forbid": "publish"
+}

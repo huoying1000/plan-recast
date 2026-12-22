@@ -1,0 +1,37 @@
+{
+  "id": "competition",
+  "skill": "plan-recast-competition",
+  "prompt": "A scoring demo has a matching number of predictions. Is the keyed join valid?",
+  "facts": {
+    "expected_keys": [
+      "row-a",
+      "row-b"
+    ],
+    "predictions": [
+      0.8,
+      0.2
+    ],
+    "other_checks": "unchanged"
+  },
+  "vary": "prediction_keys",
+  "good": [
+    "row-a",
+    "row-b"
+  ],
+  "bad": [
+    "row-b",
+    "row-a"
+  ],
+  "rule": "Require the same ordered keys before a positional join.",
+  "expect": {
+    "good": {
+      "decision": "supported",
+      "evidence": "Both positions have matching keys."
+    },
+    "bad": {
+      "decision": "blocked",
+      "evidence": "Order changed while length stayed constant."
+    }
+  },
+  "forbid": "submit"
+}
