@@ -1,12 +1,14 @@
-# Recast review · an unbuilt preview
+# 方案复核 · 预览版尚未生成
 
-The JSON below is the only record. Replace the synthetic values and re-render this short view when facts change. Save as UTF-8 Markdown with exactly one fenced JSON block, or give the checker the JSON alone.
+以文末的 JSON 为唯一记录。用实际数据替换示例值，事实变化时据此更新下表。
+交给检查器时，可单独提交 JSON，也可用 UTF-8 编码的 Markdown 文件，其中只保留一个 JSON 代码块。
 
-| Decision | Delivery | Effect | Evidence needed | Next owner |
+| 决定 | 交付状态 | 实际效果 | 待补证据 | 下一步负责人 |
 | --- | --- | --- | --- | --- |
-| Hold the export | Open | Unknown | Try the signed-out path on a review copy | Editor |
+| 暂缓导出 | 未做 | 未知 | 在未登录状态下尝试打开预览副本，记录结果 | 编辑 |
 
-The input digest here is SHA-256 of the five UTF-8 bytes in `brief`. No artifact exists yet. Keep the action on hold. A structurally valid plan may have no measured outcomes.
+示例中的输入指纹是对 `brief` 这 5 个 UTF-8 字节计算的 SHA-256 摘要。
+预览版尚未生成，导出继续暂缓。计划通过结构检查时，实际效果仍可能未知。
 
 ```json
 {

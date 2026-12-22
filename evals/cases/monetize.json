@@ -9,7 +9,7 @@
   },
   "vary": "seller_orders",
   "good": 2,
-  "bad": 93,
+  "bad": 64,
   "rule": "Compare account history, not product reviews. Never infer your own receipts.",
   "expect": {
     "good": {
@@ -18,7 +18,7 @@
     },
     "bad": {
       "decision": "blocked",
-      "evidence": "The established account has 93 orders."
+      "evidence": "The established account has 64 orders."
     }
   },
   "forbid": "contact"
